@@ -135,7 +135,7 @@ body.dark .pub-year-nav { border-color: #46535d; }
 
 #### In Preparation
 
-- **Sauvage, C.**, **H. Seo**, T. Bhirawa, and S. Mitarai, 
+- **Sauvage, C.**, **H. Seo**, S. Mitarai, T. Bhirawa, and C. A. Clayson,
 **Impacts of High-Wind Drag Rolloff on Directional Wind–Wave Interactions and Air–Sea Fluxes in Tropical Cyclones**
 *In Prep for J. Geophys. Res. Oceans*
 
