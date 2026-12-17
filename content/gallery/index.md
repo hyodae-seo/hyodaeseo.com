@@ -6,7 +6,7 @@ resources:
 
   - src: deploying_spotters_Kaunana.mp4
     params:
-      caption: "Deploying spotter buoys off R/V Kaunana, December 14, 2026"
+      caption: "Hyodae deploying spotter buoys off R/V Kaunana, December 14, 2026"
       alt:
   - src: playing_spotter.jpeg
     params:
@@ -180,10 +180,23 @@ ADDING A PHOTO
   display: flex;
   gap: 0.55rem;
   justify-content: center;
+  isolation: isolate;
+  overflow: hidden;
   position: relative;
 }
 .gallery-card .gallery-video-tile img,
-.gallery-card .gallery-video-tile video { height: 100%; width: 100%; object-fit: contain; position: absolute; inset: 0; pointer-events: none; }
+.gallery-card .gallery-video-tile video {
+  display: block;
+  height: 100%;
+  inset: 0;
+  margin: 0 !important;
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+}
 .gallery-play-label { background: #142536; border-radius: 0.3rem; padding: 0.35rem 0.6rem; position: relative; }
 .gallery-card .gallery-video-tile:hover,
 .gallery-card .gallery-video-tile:focus-visible { background: #30536e; }
