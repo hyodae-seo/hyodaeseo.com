@@ -59,7 +59,6 @@ links:
 
 Office of Naval Research [Arabian Sea Transition Layer (ASTraL) DRI](https://www.onr.navy.mil/organization/departments/code-32/division-322/physical-oceanography/astral), Exchange Across the Air–Sea Interface. PI: Hyodae Seo.
 
-
 <section class="project-personnel" aria-labelledby="project-personnel-heading">
   <h2 id="project-personnel-heading"></h2>
   <div class="personnel-grid">
@@ -73,7 +72,7 @@ Office of Naval Research [Arabian Sea Transition Layer (ASTraL) DRI](https://www
     </figure>
     <figure class="personnel-card">
       <a href="/authors/kerhalkar/"><img src="/authors/kerhalkar/avatar.jpg" alt="Sid Kerhalkar"></a>
-      <figcaption><a href="/authors/kerhalkar/"><strong>Sid Kerhalkar</strong></a><br>Postdoctoral Researcher</figcaption>
+      <figcaption><a href="/authors/kerhalkar/"><strong>Sid Kerhalkar</strong></a><br></figcaption>
     </figure>
     <figure class="personnel-card">
       <a href="/authors/sauvage/"><img src="/authors/sauvage/avatar.jpg" alt="César Sauvage"></a>
