@@ -134,19 +134,19 @@ body.dark .pub-year-nav { border-color: #46535d; }
 
 
 #### In Preparation
-
-- **Sauvage, C.**, **H. Seo**, S. Mitarai, T. Bhirawa, and C. A. Clayson,
-**Impacts of High-Wind Drag Rolloff on Directional Wind–Wave Interactions and Air–Sea Fluxes in Tropical Cyclones**
-*In Prep for J. Geophys. Res. Oceans*
-
 - **Barr, B. W.**, **H. Seo**, J. B. Edson, C. A. Clayson, **C. Sauvage**, S. S. Chen, S. F. Zippel, B.-M. Kim, E. J. Thompson, and C. W. Fairall,
 **Understanding interfacial and sea spray heat fluxes in high winds using direct covariance air-sea flux observations**. 
 *In prep for J. Phys. Oceanogr.*
 
 #### Under Review or Revision
+
+- **Sauvage, C.**, **H. Seo**, S. Mitarai, T. Bhirawa, and C. A. Clayson,
+**Impacts of High-Wind Drag Rolloff on Directional Wind–Wave Interactions and Air–Sea Fluxes under Tropical Cyclone Conditions**
+*Submitted to J. Geophys. Res. Oceans*
+
 - **Rai, S.**, S. Wijffels, **H. Seo**, J. T. Farrar, T. Lee, and R. A. Weller,
 **When Sampling Mismatches Take Over: Machine-Learning Approach to Find Weather Regimes that Drive Large Scatterometer and Buoy Wind Differences**
-*J. Geophys. Res. Oceans, Under Revision*
+*J. Geophys. Res. Oceans, Revision submitted*
 
 - Kim, H.-R., C Yoo, **H. Seo**, and B.-M. Kim,
 **A low-dimensional framework for interpreting Northern Hemisphere winter extratropical precipitation trends**,

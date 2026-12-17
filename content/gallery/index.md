@@ -3,6 +3,41 @@ title:
 date: 2026-09-27
 description: Photographs from SCOAR Lab research, presentations, meetings, and community activities.
 resources:
+
+  - src: deploying_spotters_Kaunana.mp4
+    params:
+      caption: "Deploying spotter buoys off R/V Kaunana, December 14, 2026"
+      alt:
+  - src: playing_spotter.jpeg
+    params:
+      caption: "Playing with Spotter buoys on the lawn"
+      alt:
+      taken: "2026-12-16 00:00:00"
+  - src: Alli_AGU26.jpeg
+    params:
+      caption: "Alli presentation at AGU 2026"
+      alt:
+      taken: "2026-12-11 00:00:00"
+  - src: sofar_happyhour_at_AGU26.jpeg
+    params:
+      caption: "Hyodae and Cesar at Sofar, San Francisco"
+      alt:
+      taken: "2026-12-09 00:00:00"
+  - src: AGU26_dinner.jpeg
+    params:
+      caption: "AGU dinner: Jim Edson, Ben Barr, Cesar Sauvage, Wyn Pauly, and Hyodae Seo"
+      alt:
+      taken: "2026-12-08 00:00:00"
+
+  - src: wyn_Agu_2026.jpeg
+    params:
+      caption: "Wyn's poster at AGU 2026"
+      alt:
+      taken: "2026-12-08 00:00:00"
+
+
+
+
   - src: 202611_Miami.jpeg
     params:
       caption: "Alli, Cesar, and Hyoddae in Miami, November 17 2026"
@@ -137,6 +172,21 @@ ADDING A PHOTO
   width: 100%;
 }
 .gallery-card a { display: block; }
+.gallery-card .gallery-video-tile {
+  align-items: center;
+  aspect-ratio: 16 / 9;
+  background: #21384c;
+  color: #fff;
+  display: flex;
+  gap: 0.55rem;
+  justify-content: center;
+  position: relative;
+}
+.gallery-card .gallery-video-tile img,
+.gallery-card .gallery-video-tile video { height: 100%; width: 100%; object-fit: contain; position: absolute; inset: 0; pointer-events: none; }
+.gallery-play-label { background: #142536; border-radius: 0.3rem; padding: 0.35rem 0.6rem; position: relative; }
+.gallery-card .gallery-video-tile:hover,
+.gallery-card .gallery-video-tile:focus-visible { background: #30536e; }
 .gallery-card img {
   display: block;
   height: auto;
@@ -155,7 +205,8 @@ ADDING A PHOTO
 }
 .caption-placeholder { color: #8a969f; font-style: italic; }
 body.gallery-lightbox-open { overflow: hidden; }
-.gallery-lightbox[hidden] { display: none; }
+.gallery-lightbox[hidden],
+.gallery-lightbox-image[hidden] { display: none; }
 .gallery-lightbox {
   align-items: center;
   background: rgba(8, 12, 18, 0.94);

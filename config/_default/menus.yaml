@@ -27,11 +27,11 @@ main:
   - name: SCOAR
     url: scoar
     weight: 80
-  - name: CV
-    url: media/CV_Seo_full.pdf
-    weight: 90
   - name: Gallery
     url: gallery
+    weight: 90
+  - name: CV
+    url: media/CV_Seo_full.pdf
     weight: 100
 # - name: Butterfly
 #   url: butterfly

@@ -9,6 +9,47 @@ build:
 # To add an entry, copy one complete block and edit its fields.
 # authors_html uses <strong>...</strong> for SCOAR Lab members.
 presentations:
+
+  - year: 2026
+    authors_html: "<strong>Pauly, R. W.</strong>, <strong>H. Seo</strong>, J. R. Davis, and S. R. Jayne" 
+    type: "Poster presentation"
+    title: "Directional Wave Organization Reflects Spectral Memory in Tropical Cyclones"
+    href: "/present/pdfs/2026/Pauly_AGU26.pdf"
+    event: "AGU 2026"
+    location: "San Francisco, CA"
+    date: "December 10, 2026"
+    thumbnail: "/present/thumbnails/2026/Pauly_AGU26.png"
+    thumbnail_alt: ""
+  - year: 2026
+    authors_html: "<strong>Renkl, C.</strong>, <strong>H. Seo</strong>, A. J. Miller"
+    type: "Poster presentation"
+    title: "Marine heatwaves in the Northeast Pacific intensify landfalling atmospheric rivers on the west coast of North America"
+    href: "/present/pdfs/2026/Renkl_AGU26.pdf"
+    event: "AGU 2026"
+    location: "San Francisco, CA"
+    date: "December 10, 2026"
+    thumbnail: "/present/thumbnails/2026/Renkl_AGU26.png"
+    thumbnail_alt: ""
+  - year: 2026
+    authors_html: "<strong>Barr, B. W.</strong>, <strong>H. Seo</strong>, J. B. Edson, C. A. Clayson, <strong>C. Sauvage</strong>, S. S. Chen, S. F. Zippel, B.-M. Kim, E. J. Thompson, and C. W. Fairall"
+    type: "Poster presentation"
+    title: "Understanding and Constraining Bulk and Sea-Spray Heat Fluxes in High Winds Using Direct-Covariance Observations"
+    href: "/present/pdfs/2026/Rai_AGU26.pdf"
+    event: "AGU 2026"
+    location: "San Francisco, CA"
+    date: "December 10, 2026"
+    thumbnail: "/present/thumbnails/2026/Barr_AGU26.png"
+    thumbnail_alt: ""
+  - year: 2026
+    authors_html: "<strong>Rai, S.</strong>, Wijffels, S., <strong>Seo, H.</strong>, J. T. Farrar T. Lee, and R. A. Weller"
+    type: "Poster presentation"
+    title: "When Sampling Mismatches Take Over: Finding Weather Regimes that Drive Large Scatterometer and Buoy Wind Differences"
+    href: "/present/pdfs/2026/Rai_AGU26.pdf"
+    event: "AGU 2026"
+    location: "San Francisco, CA"
+    date: "December 10, 2026"
+    thumbnail: "/present/thumbnails/2026/Rai_AGU26.png"
+    thumbnail_alt: ""
   - year: 2026
     authors_html: "<strong>Seo, H.</strong>, <strong>A. Ho</strong>, and <strong>C. Sauvage</strong>"
     type: "Oral presentation"
