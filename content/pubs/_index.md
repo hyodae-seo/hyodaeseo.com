@@ -156,7 +156,7 @@ body.dark .pub-year-nav { border-color: #46535d; }
 
 #### 2026
 
-74. Guo, Y., A. Carolina Castillo-Trujillo, K. Chen, Y.-O. Kwon, S. Perkins, **H. Seo**, P. Fratantoni, M. Alexander, V. Saba, 2026: 
+74. Guo, Y., A. Carolina Castillo-Trujillo, K. Chen, Y.-O. Kwon, S. Perkins, **H. Seo**, P. Fratantoni, M. Alexander, and V. Saba, 2026: 
 [**Multi-Year Predictability of Hydrography and Circulation on the U.S. Northeast Shelf: A Dynamical Downscaling Perspective**](papers/guo_etal.26.pdf),
 *EGUsphere*,
 https://doi.org/10.5194/egusphere-2026-3254
@@ -186,7 +186,7 @@ https://doi.org/10.1038/s41598-026-62522-2
 https://doi.org/10.1146/annurev-marine-040425-024449
 ---
 
-69. Cho, A., H. Song, I.-J. Moon, **H. Seo**, R. Sun, M. R. Mazloff, A. C. Subramanian, A. J. Miller, 2026:
+69. Cho, A., H. Song, I.-J. Moon, **H. Seo**, R. Sun, M. R. Mazloff, A. C. Subramanian, and A. J. Miller, 2026:
 [**Modulation of Tropical Cyclone Intensity by Current-Wind Interaction**](papers/cho.etal.26.pdf),
 *npj Clim. Atmos. Sci.*, 9, 44.
 https://doi.org/10.1038/s41612-025-01316-1
