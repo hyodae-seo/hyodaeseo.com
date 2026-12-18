@@ -13,6 +13,11 @@ resources:
       caption: "Playing with Spotter buoys on the lawn"
       alt:
       taken: "2026-12-16 00:00:00"
+  - src: AGU26_dinner.jpeg
+    params:
+      caption: "AGU dinner: Jim Edson, Ben Barr, Cesar Sauvage, Wyn Pauly, and Hyodae Seo"
+      alt:
+      taken: "2026-12-08 00:00:00"
   - src: Alli_AGU26.jpeg
     params:
       caption: "Alli presentation at AGU 2026"
@@ -23,21 +28,11 @@ resources:
       caption: "Hyodae and Cesar at Sofar, San Francisco"
       alt:
       taken: "2026-12-09 00:00:00"
-  - src: AGU26_dinner.jpeg
-    params:
-      caption: "AGU dinner: Jim Edson, Ben Barr, Cesar Sauvage, Wyn Pauly, and Hyodae Seo"
-      alt:
-      taken: "2026-12-08 00:00:00"
-
   - src: wyn_Agu_2026.jpeg
     params:
       caption: "Wyn's poster at AGU 2026"
       alt:
       taken: "2026-12-08 00:00:00"
-
-
-
-
   - src: 202611_Miami.jpeg
     params:
       caption: "Alli, Cesar, and Hyoddae in Miami, November 17 2026"
