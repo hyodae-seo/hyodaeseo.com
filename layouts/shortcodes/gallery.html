@@ -2,7 +2,35 @@
 {{- $media := sort (union ($page.Resources.ByType "image") ($page.Resources.Match "**.mp4")) "Name" "asc" -}}
 {{- $items := slice -}}
 {{- $positions := dict -}}
-{{- $position := 0 -}}
+{{- $youtubeVideos := $page.Params.youtube_videos | default slice -}}
+{{- $excluded := $page.Params.gallery_exclude | default slice -}}
+{{- $position := len $youtubeVideos -}}
+
+{{- range $index, $youtube := $youtubeVideos -}}
+  {{- if not (reflect.IsMap $youtube) -}}
+    {{- $youtube = dict "url" $youtube -}}
+  {{- end -}}
+  {{- $id := $youtube.id | default "" -}}
+  {{- with $youtube.url -}}
+    {{- $url := urls.Parse . -}}
+    {{- $id = "" -}}
+    {{- if eq $url.Hostname "youtu.be" -}}
+      {{- $id = strings.Trim $url.Path "/" -}}
+    {{- else if in (slice "youtube.com" "www.youtube.com" "m.youtube.com" "studio.youtube.com" "www.youtube-nocookie.com") $url.Hostname -}}
+      {{- if eq $url.Path "/watch" -}}
+        {{- $id = $url.Query.Get "v" -}}
+      {{- else -}}
+        {{- $id = replaceRE `^/(shorts|embed|live|video)/([A-Za-z0-9_-]{11})(/edit)?/?$` "$2" $url.Path -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not (findRE `^[A-Za-z0-9_-]{11}$` $id) -}}
+    {{- warnf "Gallery %s: invalid YouTube entry at position %d" $page.Path (add $index 1) -}}
+    {{- continue -}}
+  {{- end -}}
+  {{- $youtube = merge $youtube (dict "id" $id) -}}
+  {{- $items = $items | append (dict "youtube" $youtube "position" (add $index 1)) -}}
+{{- end -}}
 
 {{- range $page.Params.resources -}}
   {{- $position = add $position 1 -}}
@@ -11,6 +39,9 @@
 
 {{- range $media -}}
   {{- if strings.HasPrefix .Name "posters/" -}}
+    {{- continue -}}
+  {{- end -}}
+  {{- if in $excluded .Name -}}
     {{- continue -}}
   {{- end -}}
   {{- $resourcePosition := 999999 -}}
@@ -22,6 +53,20 @@
 
 <div class="photo-gallery">
   {{- range sort $items "position" "asc" -}}
+    {{- if .youtube -}}
+    {{- $youtube := .youtube -}}
+    {{- $caption := strings.Trim ($youtube.caption | default "") " \t\r\n" -}}
+    {{- $alt := $youtube.alt | default "YouTube video" -}}
+  <figure class="gallery-card">
+    <a class="gallery-open gallery-video-tile" href="https://www.youtube-nocookie.com/embed/{{ $youtube.id }}?autoplay=1&amp;rel=0" data-youtube aria-label="Play YouTube video: {{ $alt }}">
+      <img src="https://i.ytimg.com/vi/{{ $youtube.id }}/hqdefault.jpg" alt="{{ $alt }}" width="480" height="360" loading="lazy">
+      <span class="gallery-play-label"><span aria-hidden="true">▶</span> Play on YouTube</span>
+    </a>
+    <figcaption>
+      {{- if $caption -}}{{ $caption | markdownify }}{{- else -}}YouTube video{{- end -}}
+    </figcaption>
+  </figure>
+    {{- else -}}
     {{- $image := .media -}}
     {{- $stem := replaceRE `\.[^.]+$` "" $image.Name -}}
     {{- $captionName := printf "%s.txt" $stem -}}
@@ -52,6 +97,7 @@
       {{- end -}}
     </figcaption>
   </figure>
+    {{- end -}}
   {{- end -}}
 </div>
 
@@ -61,6 +107,7 @@
   <figure class="gallery-lightbox-figure">
     <img class="gallery-lightbox-image" alt="" hidden>
     <video class="gallery-lightbox-image" controls playsinline preload="metadata" aria-label="Gallery video" hidden></video>
+    <iframe class="gallery-lightbox-image gallery-lightbox-youtube" title="Gallery YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen hidden></iframe>
     <figcaption class="gallery-lightbox-caption"></figcaption>
     <div class="gallery-lightbox-count" aria-live="polite"></div>
   </figure>
@@ -77,6 +124,7 @@
 
   const image = viewer.querySelector('img');
   const video = viewer.querySelector('video');
+  const youtube = viewer.querySelector('iframe');
   const caption = viewer.querySelector('.gallery-lightbox-caption');
   const count = viewer.querySelector('.gallery-lightbox-count');
   const closeButton = viewer.querySelector('.gallery-lightbox-close');
@@ -92,6 +140,11 @@
     video.load();
   };
 
+  const resetYouTube = () => {
+    if (!youtube.hasAttribute('src')) return;
+    youtube.removeAttribute('src');
+  };
+
   const show = (requestedIndex) => {
     current = (requestedIndex + links.length) % links.length;
     const link = links[current];
@@ -99,13 +152,20 @@
     const cardCaption = link.closest('.gallery-card').querySelector('figcaption');
 
     resetVideo();
+    resetYouTube();
     const isVideo = link.hasAttribute('data-video');
-    image.hidden = isVideo;
+    const isYouTube = link.hasAttribute('data-youtube');
+    image.hidden = isVideo || isYouTube;
     video.hidden = !isVideo;
+    youtube.hidden = !isYouTube;
     if (isVideo) {
       image.removeAttribute('src');
       video.src = link.href;
       video.setAttribute('aria-label', link.getAttribute('aria-label'));
+    } else if (isYouTube) {
+      image.removeAttribute('src');
+      youtube.src = link.href;
+      youtube.title = link.getAttribute('aria-label');
     } else {
       image.src = link.href;
       image.alt = thumbnail.alt;
@@ -126,6 +186,7 @@
     viewer.hidden = true;
     image.removeAttribute('src');
     resetVideo();
+    resetYouTube();
     document.body.classList.remove('gallery-lightbox-open');
     if (opener) opener.focus();
   };
@@ -148,7 +209,7 @@
   document.addEventListener('keydown', (event) => {
     if (viewer.hidden) return;
     if (event.key === 'Escape') close();
-    if (event.target === video) return;
+    if (event.target === video || event.target === youtube) return;
     if (event.key === 'ArrowLeft') show(current - 1);
     if (event.key === 'ArrowRight') show(current + 1);
   });

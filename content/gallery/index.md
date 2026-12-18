@@ -2,12 +2,12 @@
 title: 
 date: 2026-09-27
 description: Photographs from SCOAR Lab research, presentations, meetings, and community activities.
+youtube_videos:
+  # Add a line like `- https://youtu.be/VIDEO_ID` here. Top entry appears first.
+  - url: https://www.youtube.com/watch?v=36sZ7pduA_Q
+    caption: "Hyodae deploying spotter buoys off R/V Kaunana, December 14, 2026"
+    alt: "Hyodae deploying Spotter buoys off R/V Kaunana"
 resources:
-
-  - src: deploying_spotters_Kaunana.mp4
-    params:
-      caption: "Hyodae deploying spotter buoys off R/V Kaunana, December 14, 2026"
-      alt:
   - src: playing_spotter.jpeg
     params:
       caption: "Playing with Spotter buoys on the lawn"
@@ -247,6 +247,12 @@ body.gallery-lightbox-open { overflow: hidden; }
   object-fit: contain;
   width: auto;
 }
+.gallery-lightbox-youtube {
+  aspect-ratio: 16 / 9;
+  border: 0;
+  height: auto;
+  width: min(88vw, 1200px);
+}
 .gallery-lightbox-caption {
   color: #f1f4f7;
   font-size: 0.86rem;
@@ -306,6 +312,7 @@ body.dark .caption-placeholder { color: #9ea9b2; }
   .photo-gallery { grid-template-columns: 1fr; }
   .gallery-lightbox { padding: 3.5rem 3.25rem 1.5rem; }
   .gallery-lightbox-image { max-height: calc(100vh - 11rem); max-width: calc(100vw - 6.5rem); }
+  .gallery-lightbox-youtube { width: calc(100vw - 6.5rem); }
   .gallery-lightbox-nav { font-size: 1.55rem; height: 3.25rem; width: 2.35rem; }
   .gallery-lightbox-prev { left: 0.45rem; }
   .gallery-lightbox-next { right: 0.45rem; }
